@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SAMPLE Company Financials — (EOM) September 2026Q3</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --text-subtle: #64748b;
+      --accent: #1d4ed8;
+      --accent-soft: #eff6ff;
+      --pos: #15803d;
+      --pos-bg: #dcfce7;
+      --neg: #b91c1c;
+      --neg-bg: #fee2e2;
+      --warn: #92400e;
+      --warn-bg: #fef3c7;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.08), 0 1px 2px rgba(15, 23, 42, 0.04);
+      --radius: 10px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 24px 20px 48px;
+    }
+
+    header.report-header {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+      color: #ffffff;
+      border-radius: var(--radius);
+      padding: 24px 28px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .report-title h1 {
+      margin: 0 0 4px;
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .report-title p {
+      margin: 0;
+      color: #cbd5e1;
+      font-size: 0.92rem;
+    }
+
+    .header-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      background: rgba(255, 255, 255, 0.14);
+      color: #f8fafc;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .btn-print {
+      appearance: none;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      background: #ffffff;
+      color: #0f172a;
+      font-weight: 600;
+      font-size: 0.84rem;
+      padding: 7px 14px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .btn-print:hover {
+      background: #f1f5f9;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .kpi-label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-subtle);
+      margin-bottom: 6px;
+    }
+
+    .kpi-value {
+      font-size: 1.42rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    .kpi-sub {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      background: var(--surface);
+      padding: 5px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+
+    .tab-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .tab-btn:hover {
+      color: var(--text);
+      background: var(--surface-alt);
+    }
+
+    .tab-btn.active {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .search-box {
+      position: relative;
+      min-width: 260px;
+      flex: 0 1 320px;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      font-size: 0.88rem;
+      color: var(--text);
+      outline: none;
+    }
+
+    .search-box input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.12);
+    }
+
+    .statement-section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      margin-bottom: 22px;
+      overflow: hidden;
+    }
+
+    .statement-section.hidden {
+      display: none;
+    }
+
+    .section-header {
+      padding: 16px 20px;
+      background: var(--surface-alt);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+    }
+
+    .section-header h2 {
+      margin: 0;
+      font-size: 1.12rem;
+      font-weight: 700;
+    }
+
+    .section-header span {
+      font-size: 0.82rem;
+      color: var(--text-subtle);
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+    }
+
+    thead th {
+      background: #f1f5f9;
+      color: var(--text-muted);
+      font-weight: 700;
+      text-align: right;
+      padding: 9px 12px;
+      border-bottom: 2px solid var(--border-strong);
+      white-space: nowrap;
+      font-size: 0.79rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    thead th:first-child {
+      text-align: left;
+      padding-left: 20px;
+    }
+
+    thead th:last-child {
+      padding-right: 20px;
+    }
+
+    tbody td {
+      padding: 7px 12px;
+      border-bottom: 1px solid #f1f5f9;
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    tbody td:first-child {
+      text-align: left;
+      padding-left: 20px;
+      white-space: normal;
+      min-width: 240px;
+    }
+
+    tbody td:last-child {
+      padding-right: 20px;
+    }
+
+    tbody tr:hover {
+      background: #f8fafc;
+    }
+
+    tr.group-row td {
+      background: #f8fafc;
+      font-weight: 700;
+      color: #1e293b;
+      padding-top: 12px;
+      padding-bottom: 7px;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      text-transform: uppercase;
+      font-size: 0.78rem;
+      letter-spacing: 0.04em;
+    }
+
+    tr.subtotal-row td {
+      font-weight: 700;
+      background: #f8fafc;
+      border-top: 1px solid var(--border-strong);
+      border-bottom: 1px solid var(--border-strong);
+    }
+
+    tr.total-row td {
+      font-weight: 700;
+      background: var(--accent-soft);
+      color: #0f172a;
+      border-top: 2px solid var(--border-strong);
+      border-bottom: 3px double var(--text-muted);
+      padding-top: 9px;
+      padding-bottom: 9px;
+    }
+
+    tr.redacted-row td:first-child {
+      color: var(--text-subtle);
+      text-decoration: line-through;
+    }
+
+    .var-pos {
+      color: var(--pos);
+      font-weight: 600;
+    }
+
+    .var-neg {
+      color: var(--neg);
+      font-weight: 600;
+    }
+
+    .note-banner {
+      margin: 14px 20px 18px;
+      padding: 11px 14px;
+      border-radius: 8px;
+      background: var(--warn-bg);
+      color: var(--warn);
+      border: 1px solid #fde68a;
+      font-size: 0.83rem;
+    }
+
+    .hidden-row {
+      display: none;
+    }
+
+    footer.report-footer {
+      margin-top: 18px;
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--text-subtle);
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+      }
+      .controls-bar,
+      .btn-print {
+        display: none !important;
+      }
+      .statement-section {
+        display: block !important;
+        box-shadow: none;
+        break-inside: avoid-page;
+      }
+      header.report-header {
+        background: #0f172a !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="report-header">
+      <div class="report-title">
+        <h1>SAMPLE COMPANY Financials — (EOM) September 2026Q3</h1>
+        <p>Accrual Basis • Income Statement, Balance Sheet &amp; Budget Comparison</p>
+      </div>
+      <div class="header-meta">
+        <span class="badge">Report Date: 10/26/2026 01:53 PM</span>
+        <span class="badge">Period: Sep 2026 (Q3 EOM)</span>
+        <button class="btn-print" onclick="window.print()">Print / Save PDF</button>
+      </div>
+    </header>
+
+    <section class="kpi-grid" aria-label="Key Financial Summary">
+      <div class="kpi-card">
+        <div class="kpi-label">Total Income</div>
+        <div class="kpi-value">$2,453,570.92</div>
+        <div class="kpi-sub">MTD: $262,756.80 • YTD Var: +$32,545.45 (+1.34%)</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Total Expenses</div>
+        <div class="kpi-value">$2,355,952.97</div>
+        <div class="kpi-sub">MTD: $251,214.07 • YTD Var: +$65,072.77 (+2.69%)</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Net Income</div>
+        <div class="kpi-value">$97,617.95</div>
+        <div class="kpi-sub">MTD: $11,542.73 (4.39%) • YTD Margin: 3.98%</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Total Assets / Liab. &amp; Fund</div>
+        <div class="kpi-value">$3,011,138.74</div>
+        <div class="kpi-sub">Fund Balance: $2,692,804.81 • Reserves: $2,262,352.80</div>
+      </div>
+    </section>
+
+    <div class="controls-bar">
+      <div class="tabs" role="tablist">
+        <button class="tab-btn active" data-tab="all" role="tab" aria-selected="true">All Statements</button>
+        <button class="tab-btn" data-tab="income" role="tab" aria-selected="false">Income Statement</button>
+        <button class="tab-btn" data-tab="balance" role="tab" aria-selected="false">Balance Sheet</button>
+        <button class="tab-btn" data-tab="budget" role="tab" aria-selected="false">Budget Comparison</button>
+      </div>
+      <div class="search-box">
+        <input id="lineSearch" type="search" placeholder="Filter line items (e.g. Reserves, Electricity, Legal)..." aria-label="Filter financial line items" />
+      </div>
+    </div>
+
+    <!-- 1. INCOME STATEMENT -->
+    <section class="statement-section" data-section="income">
+      <div class="section-header">
+        <h2>Income Statement (Accrual)</h2>
+        <span>(EOM) September 2026Q3 • Pages 1–2</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Account / Line Item</th>
+              <th>Month to Date ($)</th>
+              <th>MTD (%)</th>
+              <th>Year to Date ($)</th>
+              <th>YTD (%)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="group-row"><td colspan="5">Income</td></tr>
+            <tr><td>Maintenance Fees - Unit Owners</td><td>209,467.95</td><td>79.72</td><td>1,885,211.55</td><td>76.84</td></tr>
+            <tr><td>Reserves</td><td>36,535.00</td><td>13.90</td><td>328,815.00</td><td>13.40</td></tr>
+            <tr><td>Vending/ATM Income</td><td>252.50</td><td>0.10</td><td>2,551.25</td><td>0.10</td></tr>
+            <tr><td>Valet Services</td><td>3,005.00</td><td>1.14</td><td>22,715.00</td><td>0.93</td></tr>
+            <tr><td>House Services</td><td>1,833.04</td><td>0.70</td><td>11,830.82</td><td>0.48</td></tr>
+            <tr><td>Insurance Claim Income</td><td>0.00</td><td>0.00</td><td>50,081.74</td><td>2.04</td></tr>
+            <tr><td>Miscellaneous Income</td><td>1,735.50</td><td>0.66</td><td>14,620.09</td><td>0.60</td></tr>
+            <tr><td>Screening Fees</td><td>300.00</td><td>0.11</td><td>3,800.00</td><td>0.15</td></tr>
+            <tr><td>Interest Income</td><td>134.92</td><td>0.05</td><td>2,665.45</td><td>0.11</td></tr>
+            <tr><td>Interest Reserves</td><td>0.00</td><td>0.00</td><td>42,773.76</td><td>1.74</td></tr>
+            <tr><td>Legal Income</td><td>821.21</td><td>0.31</td><td>8,785.81</td><td>0.36</td></tr>
+            <tr><td>Reimbursement-Owners</td><td>106.68</td><td>0.04</td><td>1,174.23</td><td>0.05</td></tr>
+            <tr><td>Parking Space Rental</td><td>2,400.00</td><td>0.91</td><td>21,140.00</td><td>0.86</td></tr>
+            <tr><td>Manager Unit Rental</td><td>1,800.00</td><td>0.69</td><td>16,200.00</td><td>0.66</td></tr>
+            <tr><td>Storage Space Rental</td><td>3,790.00</td><td>1.44</td><td>33,856.22</td><td>1.38</td></tr>
+            <tr><td>Late Fees</td><td>575.00</td><td>0.22</td><td>7,350.00</td><td>0.30</td></tr>
+            <tr class="total-row"><td>TOTAL INCOME</td><td>262,756.80</td><td>100.00</td><td>2,453,570.92</td><td>100.00</td></tr>
+
+            <tr class="group-row"><td colspan="5">Expenses — Contractual Services</td></tr>
+            <tr><td>Air Conditioning</td><td>1,260.00</td><td>0.48</td><td>11,340.00</td><td>0.46</td></tr>
+            <tr><td>Cable TV</td><td>6,593.84</td><td>2.51</td><td>59,067.43</td><td>2.41</td></tr>
+            <tr><td>Elevator</td><td>0.00</td><td>0.00</td><td>20,862.57</td><td>0.85</td></tr>
+            <tr><td>Exterminator</td><td>551.25</td><td>0.21</td><td>4,961.25</td><td>0.20</td></tr>
+            <tr><td>Fire Safety Equipment</td><td>0.00</td><td>0.00</td><td>8,391.24</td><td>0.34</td></tr>
+            <tr><td>Generator</td><td>0.00</td><td>0.00</td><td>936.25</td><td>0.04</td></tr>
+            <tr><td>Housekeeping</td><td>9,538.98</td><td>3.63</td><td>85,850.82</td><td>3.50</td></tr>
+            <tr><td>Interior Plants</td><td>555.33</td><td>0.21</td><td>5,174.52</td><td>0.21</td></tr>
+            <tr><td>Landscape</td><td>2,100.00</td><td>0.80</td><td>15,900.00</td><td>0.65</td></tr>
+            <tr><td>Trash &amp; Waste</td><td>2,388.22</td><td>0.91</td><td>20,986.12</td><td>0.86</td></tr>
+            <tr><td>Floor Mats Systems</td><td>250.24</td><td>0.10</td><td>2,366.78</td><td>0.10</td></tr>
+            <tr><td>Water Treatment</td><td>631.38</td><td>0.24</td><td>5,696.29</td><td>0.23</td></tr>
+            <tr><td>Air Purification System</td><td>0.00</td><td>0.00</td><td>1,161.00</td><td>0.05</td></tr>
+            <tr class="subtotal-row"><td>TOTAL CONTRACTUAL SERVICES</td><td>23,869.24</td><td>9.08</td><td>242,694.27</td><td>9.89</td></tr>
+
+            <tr class="group-row"><td colspan="5">Expenses — Common Area Maint. &amp; Repairs</td></tr>
+            <tr><td>Air Conditioning</td><td>437.23</td><td>0.17</td><td>24,027.81</td><td>0.98</td></tr>
+            <tr><td>Electrical</td><td>0.00</td><td>0.00</td><td>22,121.19</td><td>0.90</td></tr>
+            <tr><td>DSX &amp; Gates</td><td>360.00</td><td>0.14</td><td>9,244.75</td><td>0.38</td></tr>
+            <tr><td>General Maintenance &amp; Repairs</td><td>3,730.88</td><td>1.42</td><td>69,836.86</td><td>2.85</td></tr>
+            <tr><td>Painting</td><td>0.00</td><td>0.00</td><td>4,012.98</td><td>0.16</td></tr>
+            <tr><td>Plumbing</td><td>0.00</td><td>0.00</td><td>9,255.83</td><td>0.38</td></tr>
+            <tr><td>Pool &amp; Spa Repairs</td><td>0.00</td><td>0.00</td><td>517.75</td><td>0.02</td></tr>
+            <tr><td>Landscape/Tree Maintenance</td><td>822.00</td><td>0.31</td><td>2,689.50</td><td>0.11</td></tr>
+            <tr><td>Maintenance Supplies</td><td>1,247.75</td><td>0.47</td><td>9,353.21</td><td>0.38</td></tr>
+            <tr><td>Pool &amp; Spa Supplies</td><td>845.04</td><td>0.32</td><td>8,492.71</td><td>0.35</td></tr>
+            <tr class="subtotal-row"><td>TOTAL COM. MAINT. &amp; REPAIRS</td><td>7,442.90</td><td>2.83</td><td>159,552.59</td><td>6.50</td></tr>
+
+            <tr class="subtotal-row"><td>GENERAL INSURANCE</td><td>45,458.00</td><td>17.30</td><td>409,122.00</td><td>16.67</td></tr>
+
+            <tr class="group-row"><td colspan="5">Expenses — Utilities</td></tr>
+            <tr><td>Electricity</td><td>26,751.26</td><td>10.18</td><td>212,456.77</td><td>8.66</td></tr>
+            <tr><td>Gas</td><td>96.67</td><td>0.04</td><td>12,933.48</td><td>0.53</td></tr>
+            <tr><td>Telephone</td><td>816.84</td><td>0.31</td><td>8,308.28</td><td>0.34</td></tr>
+            <tr><td>Water &amp; Sewer</td><td>10,948.19</td><td>4.17</td><td>74,890.63</td><td>3.05</td></tr>
+            <tr class="subtotal-row"><td>TOTAL UTILITIES</td><td>38,612.96</td><td>14.70</td><td>308,589.16</td><td>12.58</td></tr>
+
+            <tr class="group-row"><td colspan="5">Expenses — Payroll &amp; Related Costs</td></tr>
+            <tr><td>Lease Employee Administrative</td><td>13,002.50</td><td>4.95</td><td>117,721.97</td><td>4.80</td></tr>
+            <tr><td>Leased Employee Concierge</td><td>7,013.12</td><td>2.67</td><td>64,538.04</td><td>2.63</td></tr>
+            <tr><td>Leased Employee Maintenance</td><td>11,922.62</td><td>4.54</td><td>122,695.55</td><td>5.00</td></tr>
+            <tr><td>Leased Employee Safety</td><td>18,156.28</td><td>6.91</td><td>162,592.56</td><td>6.63</td></tr>
+            <tr><td>Leased Employee Valet</td><td>9,283.14</td><td>3.53</td><td>81,313.87</td><td>3.31</td></tr>
+            <tr><td>Leased Empl W/C,Taxes &amp; Admin</td><td>13,961.68</td><td>5.31</td><td>125,481.80</td><td>5.11</td></tr>
+            <tr><td>Leased Employee Group Insuranc</td><td>5,888.32</td><td>2.24</td><td>50,532.74</td><td>2.06</td></tr>
+            <tr><td>Xmas Bonuses</td><td>1,785.00</td><td>0.68</td><td>16,065.00</td><td>0.65</td></tr>
+            <tr><td>Group Insurance</td><td>389.43</td><td>0.15</td><td>2,767.00</td><td>0.11</td></tr>
+            <tr class="subtotal-row"><td>TOTAL PAYROLL &amp; RELATED COSTS</td><td>81,402.09</td><td>30.98</td><td>743,708.53</td><td>30.31</td></tr>
+
+            <tr class="group-row"><td colspan="5">Expenses — Administrative Expenses</td></tr>
+            <tr><td>Computer Expenses</td><td>150.00</td><td>0.06</td><td>2,752.67</td><td>0.11</td></tr>
+            <tr><td>Condominium Fees</td><td>0.00</td><td>0.00</td><td>1,440.00</td><td>0.06</td></tr>
+            <tr><td>Depreciation</td><td>1,183.33</td><td>0.45</td><td>10,649.97</td><td>0.43</td></tr>
+            <tr><td>Interest Expense</td><td>0.00</td><td>0.00</td><td>6,872.08</td><td>0.28</td></tr>
+            <tr><td>Leased Office Equipment</td><td>1,102.07</td><td>0.42</td><td>10,539.83</td><td>0.43</td></tr>
+            <tr><td>Licenses &amp; Permits</td><td>0.00</td><td>0.00</td><td>1,353.25</td><td>0.06</td></tr>
+            <tr><td>Miscellaneous Administrative</td><td>1,639.77</td><td>0.62</td><td>9,143.67</td><td>0.37</td></tr>
+            <tr><td>Office Supplies</td><td>437.06</td><td>0.17</td><td>3,384.31</td><td>0.14</td></tr>
+            <tr><td>Printing &amp; Postage</td><td>902.27</td><td>0.34</td><td>7,452.67</td><td>0.30</td></tr>
+            <tr><td>Contingency - Emergency Maint</td><td>3,615.33</td><td>1.38</td><td>17,710.33</td><td>0.72</td></tr>
+            <tr><td>Accounting</td><td>0.00</td><td>0.00</td><td>10,748.00</td><td>0.44</td></tr>
+            <tr><td>Legal</td><td>605.05</td><td>0.23</td><td>15,138.91</td><td>0.62</td></tr>
+            <tr><td>Engineering &amp; Consultant Fees</td><td>2,500.00</td><td>0.95</td><td>3,875.00</td><td>0.16</td></tr>
+            <tr><td>Screening Fees</td><td>70.00</td><td>0.03</td><td>1,746.00</td><td>0.07</td></tr>
+            <tr><td>Income Tax - Federal</td><td>5,689.00</td><td>2.17</td><td>15,434.00</td><td>0.63</td></tr>
+            <tr><td>Uniforms</td><td>0.00</td><td>0.00</td><td>2,456.97</td><td>0.10</td></tr>
+            <tr class="subtotal-row"><td>TOTAL ADMINISTRATIVE EXPENSES</td><td>17,893.88</td><td>6.81</td><td>120,697.66</td><td>4.92</td></tr>
+
+            <tr><td>Reserves Transfer</td><td>36,535.00</td><td>13.90</td><td>328,815.00</td><td>13.40</td></tr>
+            <tr><td>Interest Reserves Transfer</td><td>0.00</td><td>0.00</td><td>42,773.76</td><td>1.74</td></tr>
+            <tr class="total-row"><td>TOTAL EXPENSES</td><td>251,214.07</td><td>95.61</td><td>2,355,952.97</td><td>96.02</td></tr>
+            <tr class="total-row"><td>NET INCOME</td><td>11,542.73</td><td>4.39</td><td>97,617.95</td><td>3.98</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 2. BALANCE SHEET -->
+    <section class="statement-section" data-section="balance">
+      <div class="section-header">
+        <h2>Balance Sheet (Accrual)</h2>
+        <span>EOM September 2026Q3 • Page 3</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Account</th>
+              <th>Balance ($)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="group-row"><td colspan="2">Assets — Cash</td></tr>
+            <tr><td>Cash Operating</td><td>160,911.92</td></tr>
+            <tr><td>Petty Cash</td><td>1,000.00</td></tr>
+            <tr><td>Cash Deposit</td><td>198,425.00</td></tr>
+            <tr><td>Cash - Xmas Fund</td><td>17,479.73</td></tr>
+            <tr class="subtotal-row"><td>TOTAL CASH</td><td>377,816.65</td></tr>
+
+            <tr class="group-row"><td colspan="2">Assets — Receivables, Prepaids &amp; Fixed Assets</td></tr>
+            <tr><td>Accounts Receivable-Owners</td><td>62,830.02 -</td></tr>
+            <tr><td>Allowance for Uncollected Acts.</td><td>7,000.00 -</td></tr>
+            <tr><td>Prepaid Insurance</td><td>4,741.41</td></tr>
+            <tr><td>Prepaid Expenses-Other</td><td>3,296.92</td></tr>
+            <tr><td>Parking Space Use Rights</td><td>96,610.17</td></tr>
+            <tr><td>Storage Use Rights</td><td>22,904.46</td></tr>
+            <tr><td>Furniture and Equipment</td><td>347,489.51</td></tr>
+            <tr><td>Furn. &amp; Equip. Accumulated Deprex.</td><td>-315,536.11</td></tr>
+
+            <tr class="group-row"><td colspan="2">Assets — Reserves &amp; Deposits (Source PDF Redacted / Unprinted)</td></tr>
+            <tr><td>RESERVES CASH at SAMPLE FL CRYPTO BANK</td><td>—</td></tr>
+            <tr class="redacted-row"><td>Reserves Accrued Interest Receivable SAMPLE FL CRYPTO BANK</td><td>—</td></tr>
+            <tr class="redacted-row"><td>Res Investment SAMPLE FL CRYPTO BANK - Reserves CD</td><td>—</td></tr>
+            <tr class="redacted-row"><td>TOTAL RESERVES CASH at SAMPLE FL CRYPTO BANK</td><td>—</td></tr>
+            <tr><td>Utility Deposits</td><td>—</td></tr>
+            <tr><td>Employee Leasing Deposit</td><td>—</td></tr>
+            <tr class="total-row"><td>TOTAL ASSETS</td><td>3,011,138.74</td></tr>
+
+            <tr class="group-row"><td colspan="2">Liabilities</td></tr>
+            <tr><td>Notes Payable - Insurance</td><td>6,872.08</td></tr>
+            <tr><td>Accounts Payable</td><td>15,227.12</td></tr>
+            <tr><td>Prepayment -Owners</td><td>91,412.54 -</td></tr>
+            <tr><td>Accrued Expenses</td><td>29,351.42</td></tr>
+            <tr><td>Christmas Fund Payable</td><td>34,940.51</td></tr>
+            <tr><td>Tenant Deposits-Payable</td><td>198,425.00</td></tr>
+            <tr><td>Sales Tax Collected</td><td>808.10</td></tr>
+            <tr class="subtotal-row"><td>TOTAL LIABILITIES</td><td>318,333.93</td></tr>
+
+            <tr class="group-row"><td colspan="2">Fund Balance</td></tr>
+            <tr><td>Reserves - All Components</td><td>2,136,534.01</td></tr>
+            <tr><td>Unrealized Gain(Loss)</td><td>2,316.05</td></tr>
+            <tr><td>Investment Reserves - Interest</td><td>123,502.74</td></tr>
+            <tr class="subtotal-row"><td>TOTAL RESERVES</td><td>2,262,352.80</td></tr>
+            <tr><td>Fund Change-Current Year</td><td>402,959.45</td></tr>
+            <tr><td>Fund Balance - Prior Years</td><td>27,492.56</td></tr>
+            <tr class="subtotal-row"><td>TOTAL FUND BALANCE</td><td>2,692,804.81</td></tr>
+            <tr class="total-row"><td>TOTAL LIABILITIES &amp; FUND</td><td>3,011,138.74</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="note-banner">
+        <strong>Source PDF Note:</strong> On Page 3 of the source PDF, the Reserve Cash and Deposit asset lines were struck through / blanked in the PDF export (summing to the difference within Total Assets of $3,011,138.74). All printed figures are reproduced verbatim.
+      </div>
+    </section>
+
+    <!-- 3. BUDGET COMPARISON -->
+    <section class="statement-section" data-section="budget">
+      <div class="section-header">
+        <h2>Budget Comparison (Accrual)</h2>
+        <span>Financials September 2026Q3 • Pages 4–5</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Account / Line Item</th>
+              <th>MTD Actual</th>
+              <th>MTD Budget</th>
+              <th>MTD $ Var.</th>
+              <th>MTD % Var.</th>
+              <th>YTD Actual</th>
+              <th>YTD Budget</th>
+              <th>YTD $ Var.</th>
+              <th>YTD % Var.</th>
+              <th>Annual</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="group-row"><td colspan="10">Income</td></tr>
+            <tr><td>Maintenance Fees - Unit Owners</td><td>209,467.95</td><td>209,468.25</td><td class="var-neg">-0.30</td><td>0.00</td><td>1,885,211.55</td><td>1,885,214.25</td><td class="var-neg">-2.70</td><td>0.00</td><td>2,513,619.00</td></tr>
+            <tr><td>Reserves</td><td>36,535.00</td><td>36,534.58</td><td class="var-pos">0.42</td><td>0.00</td><td>328,815.00</td><td>328,811.22</td><td class="var-pos">3.78</td><td>0.00</td><td>438,415.00</td></tr>
+            <tr><td>Vending/ATM Income</td><td>252.50</td><td>158.33</td><td class="var-pos">94.17</td><td class="var-pos">59.48</td><td>2,551.25</td><td>1,424.97</td><td class="var-pos">1,126.28</td><td class="var-pos">79.04</td><td>1,900.00</td></tr>
+            <tr><td>Valet Services</td><td>3,005.00</td><td>2,458.33</td><td class="var-pos">546.67</td><td class="var-pos">22.24</td><td>22,715.00</td><td>22,124.97</td><td class="var-pos">590.03</td><td class="var-pos">2.67</td><td>29,500.00</td></tr>
+            <tr><td>House Services</td><td>1,833.04</td><td>1,250.00</td><td class="var-pos">583.04</td><td class="var-pos">46.64</td><td>11,830.82</td><td>11,250.00</td><td class="var-pos">580.82</td><td class="var-pos">5.16</td><td>15,000.00</td></tr>
+            <tr><td>Insurance Claim Income</td><td>0.00</td><td>0.00</td><td>0.00</td><td>0</td><td>50,081.74</td><td>0.00</td><td class="var-pos">50,081.74</td><td>0</td><td>0.00</td></tr>
+            <tr><td>Miscellaneous Income</td><td>1,735.50</td><td>1,666.67</td><td class="var-pos">68.83</td><td class="var-pos">4.13</td><td>14,620.09</td><td>15,000.03</td><td class="var-neg">-379.94</td><td class="var-neg">-2.53</td><td>20,000.00</td></tr>
+            <tr><td>Screening Fees</td><td>300.00</td><td>375.00</td><td class="var-neg">-75.00</td><td class="var-neg">-20.00</td><td>3,800.00</td><td>3,375.00</td><td class="var-pos">425.00</td><td class="var-pos">12.59</td><td>4,500.00</td></tr>
+            <tr><td>Interest Income</td><td>134.92</td><td>375.00</td><td class="var-neg">-240.08</td><td class="var-neg">-64.02</td><td>2,665.45</td><td>3,375.00</td><td class="var-neg">-709.55</td><td class="var-neg">-21.02</td><td>4,500.00</td></tr>
+            <tr><td>Interest Reserves</td><td>0.00</td><td>7,625.00</td><td class="var-neg">-7,625.00</td><td class="var-neg">-100.0</td><td>42,773.76</td><td>68,625.00</td><td class="var-neg">-25,851.24</td><td class="var-neg">-37.67</td><td>91,500.00</td></tr>
+            <tr><td>Legal Income</td><td>821.21</td><td>750.00</td><td class="var-pos">71.21</td><td class="var-pos">9.49</td><td>8,785.81</td><td>6,750.00</td><td class="var-pos">2,035.81</td><td class="var-pos">30.16</td><td>9,000.00</td></tr>
+            <tr><td>Reimbursement-Owners</td><td>106.68</td><td>0.00</td><td class="var-pos">106.68</td><td>0</td><td>1,174.23</td><td>0.00</td><td class="var-pos">1,174.23</td><td>0</td><td>0.00</td></tr>
+            <tr><td>Parking Space Rental</td><td>2,400.00</td><td>2,500.00</td><td class="var-neg">-100.00</td><td class="var-neg">-4.00</td><td>21,140.00</td><td>22,500.00</td><td class="var-neg">-1,360.00</td><td class="var-neg">-6.04</td><td>30,000.00</td></tr>
+            <tr><td>Manager Unit Rental</td><td>1,800.00</td><td>1,800.00</td><td>0.00</td><td>0.00</td><td>16,200.00</td><td>16,200.00</td><td>0.00</td><td>0.00</td><td>21,600.00</td></tr>
+            <tr><td>Storage Space Rental</td><td>3,790.00</td><td>3,291.67</td><td class="var-pos">498.33</td><td class="var-pos">15.14</td><td>33,856.22</td><td>29,625.03</td><td class="var-pos">4,231.19</td><td class="var-pos">14.28</td><td>39,500.00</td></tr>
+            <tr><td>Late Fees</td><td>575.00</td><td>750.00</td><td class="var-neg">-175.00</td><td class="var-neg">-23.33</td><td>7,350.00</td><td>6,750.00</td><td class="var-pos">600.00</td><td class="var-pos">8.89</td><td>9,000.00</td></tr>
+            <tr class="total-row"><td>TOTAL INCOME</td><td>262,756.80</td><td>269,002.83</td><td class="var-neg">-6,246.03</td><td class="var-neg">-2.32</td><td>2,453,570.92</td><td>2,421,025.47</td><td class="var-pos">32,545.45</td><td class="var-pos">1.34</td><td>3,228,034.00</td></tr>
+
+            <tr class="group-row"><td colspan="10">Expenses — Contractual Services</td></tr>
+            <tr><td>Air Conditioning</td><td>1,260.00</td><td>1,262.50</td><td class="var-pos">2.50</td><td class="var-pos">0.20</td><td>11,340.00</td><td>11,362.50</td><td class="var-pos">22.50</td><td class="var-pos">0.20</td><td>15,150.00</td></tr>
+            <tr><td>Cable TV</td><td>6,593.84</td><td>6,604.17</td><td class="var-pos">10.33</td><td class="var-pos">0.16</td><td>59,067.43</td><td>59,437.53</td><td class="var-pos">370.10</td><td class="var-pos">0.62</td><td>79,250.00</td></tr>
+            <tr><td>Elevator</td><td>0.00</td><td>2,416.67</td><td class="var-pos">2,416.67</td><td class="var-pos">100.0</td><td>20,862.57</td><td>21,750.03</td><td class="var-pos">887.46</td><td class="var-pos">4.08</td><td>29,000.00</td></tr>
+            <tr><td>Exterminator</td><td>551.25</td><td>554.17</td><td class="var-pos">2.92</td><td class="var-pos">0.53</td><td>4,961.25</td><td>4,987.53</td><td class="var-pos">26.28</td><td class="var-pos">0.53</td><td>6,650.00</td></tr>
+            <tr><td>Fire Safety Equipment</td><td>0.00</td><td>933.33</td><td class="var-pos">933.33</td><td class="var-pos">100.0</td><td>8,391.24</td><td>8,399.97</td><td class="var-pos">8.73</td><td class="var-pos">0.10</td><td>11,200.00</td></tr>
+            <tr><td>Fire Sprinkler Inspection</td><td>0.00</td><td>66.67</td><td class="var-pos">66.67</td><td class="var-pos">100.0</td><td>0.00</td><td>600.03</td><td class="var-pos">600.03</td><td class="var-pos">100.0</td><td>800.00</td></tr>
+            <tr><td>Generator</td><td>0.00</td><td>154.17</td><td class="var-pos">154.17</td><td class="var-pos">100.0</td><td>936.25</td><td>1,387.53</td><td class="var-pos">451.28</td><td class="var-pos">32.52</td><td>1,850.00</td></tr>
+            <tr><td>Housekeeping</td><td>9,538.98</td><td>9,539.00</td><td class="var-pos">0.02</td><td>0.00</td><td>85,850.82</td><td>85,851.00</td><td class="var-pos">0.18</td><td>0.00</td><td>114,468.00</td></tr>
+            <tr><td>Interior Plants</td><td>555.33</td><td>625.00</td><td class="var-pos">69.67</td><td class="var-pos">11.15</td><td>5,174.52</td><td>5,625.00</td><td class="var-pos">450.48</td><td class="var-pos">8.01</td><td>7,500.00</td></tr>
+            <tr><td>Landscape</td><td>2,100.00</td><td>1,846.67</td><td class="var-neg">-253.33</td><td class="var-neg">-13.72</td><td>15,900.00</td><td>16,620.03</td><td class="var-pos">720.03</td><td class="var-pos">4.33</td><td>22,160.00</td></tr>
+            <tr><td>Trash &amp; Waste</td><td>2,388.22</td><td>2,800.00</td><td class="var-pos">411.78</td><td class="var-pos">14.71</td><td>20,986.12</td><td>25,200.00</td><td class="var-pos">4,213.88</td><td class="var-pos">16.72</td><td>33,600.00</td></tr>
+            <tr><td>Floor Mats Systems</td><td>250.24</td><td>283.33</td><td class="var-pos">33.09</td><td class="var-pos">11.68</td><td>2,366.78</td><td>2,549.97</td><td class="var-pos">183.19</td><td class="var-pos">7.18</td><td>3,400.00</td></tr>
+            <tr><td>Water Treatment</td><td>631.38</td><td>616.67</td><td class="var-neg">-14.71</td><td class="var-neg">-2.39</td><td>5,696.29</td><td>5,550.03</td><td class="var-neg">-146.26</td><td class="var-neg">-2.64</td><td>7,400.00</td></tr>
+            <tr><td>Window Washing</td><td>0.00</td><td>493.75</td><td class="var-pos">493.75</td><td class="var-pos">100.0</td><td>0.00</td><td>4,443.75</td><td class="var-pos">4,443.75</td><td class="var-pos">100.0</td><td>5,925.00</td></tr>
+            <tr><td>Air Purification System</td><td>0.00</td><td>130.00</td><td class="var-pos">130.00</td><td class="var-pos">100.0</td><td>1,161.00</td><td>1,170.00</td><td class="var-pos">9.00</td><td class="var-pos">0.77</td><td>1,560.00</td></tr>
+            <tr class="subtotal-row"><td>TOTAL CONTRACTUAL SERVICES</td><td>23,869.24</td><td>28,326.10</td><td class="var-pos">4,456.86</td><td class="var-pos">15.73</td><td>242,694.27</td><td>254,934.90</td><td class="var-pos">12,240.63</td><td class="var-pos">4.80</td><td>339,913.00</td></tr>
+
+            <tr class="group-row"><td colspan="10">Expenses — Common Area Maint. &amp; Repair</td></tr>
+            <tr><td>Air Conditioning</td><td>437.23</td><td>750.00</td><td class="var-pos">312.77</td><td class="var-pos">41.70</td><td>24,027.81</td><td>6,750.00</td><td class="var-neg">-17,277.81</td><td class="var-neg">-255.9</td><td>9,000.00</td></tr>
+            <tr><td>Electrical</td><td>0.00</td><td>291.67</td><td class="var-pos">291.67</td><td class="var-pos">100.0</td><td>22,121.19</td><td>2,625.03</td><td class="var-neg">-19,496.16</td><td class="var-neg">-742.7</td><td>3,500.00</td></tr>
+            <tr><td>DSX &amp; Gates</td><td>360.00</td><td>583.33</td><td class="var-pos">223.33</td><td class="var-pos">38.29</td><td>9,244.75</td><td>5,249.97</td><td class="var-neg">-3,994.78</td><td class="var-neg">-76.09</td><td>7,000.00</td></tr>
+            <tr><td>General Maintenance &amp; Repairs</td><td>3,730.88</td><td>4,125.00</td><td class="var-pos">394.12</td><td class="var-pos">9.55</td><td>69,836.86</td><td>37,125.00</td><td class="var-neg">-32,711.86</td><td class="var-neg">-88.11</td><td>49,500.00</td></tr>
+            <tr><td>Painting</td><td>0.00</td><td>600.00</td><td class="var-pos">600.00</td><td class="var-pos">100.0</td><td>4,012.98</td><td>5,400.00</td><td class="var-pos">1,387.02</td><td class="var-pos">25.69</td><td>7,200.00</td></tr>
+            <tr><td>Plumbing</td><td>0.00</td><td>341.67</td><td class="var-pos">341.67</td><td class="var-pos">100.0</td><td>9,255.83</td><td>3,075.03</td><td class="var-neg">-6,180.80</td><td class="var-neg">-201.0</td><td>4,100.00</td></tr>
+            <tr><td>Pool &amp; Spa Repairs</td><td>0.00</td><td>333.33</td><td class="var-pos">333.33</td><td class="var-pos">100.0</td><td>517.75</td><td>2,999.97</td><td class="var-pos">2,482.22</td><td class="var-pos">82.74</td><td>4,000.00</td></tr>
+            <tr><td>Landscape/Tree Maintenance</td><td>822.00</td><td>333.33</td><td class="var-neg">-488.67</td><td class="var-neg">-146.6</td><td>2,689.50</td><td>2,999.97</td><td class="var-pos">310.47</td><td class="var-pos">10.35</td><td>4,000.00</td></tr>
+            <tr><td>Maintenance Supplies</td><td>1,247.75</td><td>675.00</td><td class="var-neg">-572.75</td><td class="var-neg">-84.85</td><td>9,353.21</td><td>6,075.00</td><td class="var-neg">-3,278.21</td><td class="var-neg">-53.96</td><td>8,100.00</td></tr>
+            <tr><td>Pool &amp; Spa Supplies</td><td>845.04</td><td>583.33</td><td class="var-neg">-261.71</td><td class="var-neg">-44.86</td><td>8,492.71</td><td>5,249.97</td><td class="var-neg">-3,242.74</td><td class="var-neg">-61.77</td><td>7,000.00</td></tr>
+            <tr><td>Tools &amp; Equipment</td><td>0.00</td><td>166.67</td><td class="var-pos">166.67</td><td class="var-pos">100.0</td><td>0.00</td><td>1,500.03</td><td class="var-pos">1,500.03</td><td class="var-pos">100.0</td><td>2,000.00</td></tr>
+            <tr class="subtotal-row"><td>TOTAL COM. MAINT. &amp; REPAIRS</td><td>7,442.90</td><td>8,783.33</td><td class="var-pos">1,340.43</td><td class="var-pos">15.26</td><td>159,552.59</td><td>79,049.97</td><td class="var-neg">-80,502.62</td><td class="var-neg">-101.8</td><td>105,400.00</td></tr>
+
+            <tr class="subtotal-row"><td>GENERAL INSURANCE</td><td>45,458.00</td><td>45,458.33</td><td class="var-pos">0.33</td><td>0.00</td><td>409,122.00</td><td>409,124.97</td><td class="var-pos">2.97</td><td>0.00</td><td>545,500.00</td></tr>
+
+            <tr class="group-row"><td colspan="10">Expenses — Utilities</td></tr>
+            <tr><td>Electricity</td><td>26,751.26</td><td>27,916.67</td><td class="var-pos">1,165.41</td><td class="var-pos">4.17</td><td>212,456.77</td><td>251,250.03</td><td class="var-pos">38,793.26</td><td class="var-pos">15.44</td><td>335,000.00</td></tr>
+            <tr><td>Gas</td><td>96.67</td><td>2,416.67</td><td class="var-pos">2,320.00</td><td class="var-pos">96.00</td><td>12,933.48</td><td>21,750.03</td><td class="var-pos">8,816.55</td><td class="var-pos">40.54</td><td>29,000.00</td></tr>
+            <tr><td>Telephone</td><td>816.84</td><td>966.67</td><td class="var-pos">149.83</td><td class="var-pos">15.50</td><td>8,308.28</td><td>8,700.03</td><td class="var-pos">391.75</td><td class="var-pos">4.50</td><td>11,600.00</td></tr>
+            <tr><td>Water &amp; Sewer</td><td>10,948.19</td><td>7,166.67</td><td class="var-neg">-3,781.52</td><td class="var-neg">-52.77</td><td>74,890.63</td><td>64,500.03</td><td class="var-neg">-10,390.60</td><td class="var-neg">-16.11</td><td>86,000.00</td></tr>
+            <tr class="subtotal-row"><td>TOTAL UTILITIES</td><td>38,612.96</td><td>38,466.68</td><td class="var-neg">-146.28</td><td class="var-neg">-0.38</td><td>308,589.16</td><td>346,200.12</td><td class="var-pos">37,610.96</td><td class="var-pos">10.86</td><td>461,600.00</td></tr>
+
+            <tr class="group-row"><td colspan="10">Expenses — Payroll &amp; Related Costs</td></tr>
+            <tr><td>Lease Employee Administrative</td><td>13,002.50</td><td>13,999.58</td><td class="var-pos">997.08</td><td class="var-pos">7.12</td><td>117,721.97</td><td>125,996.22</td><td class="var-pos">8,274.25</td><td class="var-pos">6.57</td><td>167,995.00</td></tr>
+            <tr><td>Leased Employee Concierge</td><td>7,013.12</td><td>7,753.75</td><td class="var-pos">740.63</td><td class="var-pos">9.55</td><td>64,538.04</td><td>69,783.75</td><td class="var-pos">5,245.71</td><td class="var-pos">7.52</td><td>93,045.00</td></tr>
+            <tr><td>Leased Employee Maintenance</td><td>11,922.62</td><td>16,113.33</td><td class="var-pos">4,190.71</td><td class="var-pos">26.01</td><td>122,695.55</td><td>145,019.97</td><td class="var-pos">22,324.42</td><td class="var-pos">15.39</td><td>193,360.00</td></tr>
+            <tr><td>Leased Employee Safety</td><td>18,156.28</td><td>18,894.67</td><td class="var-pos">738.39</td><td class="var-pos">3.91</td><td>162,592.56</td><td>170,052.03</td><td class="var-pos">7,459.47</td><td class="var-pos">4.39</td><td>226,736.00</td></tr>
+            <tr><td>Leased Employee Valet</td><td>9,283.14</td><td>9,555.00</td><td class="var-pos">271.86</td><td class="var-pos">2.85</td><td>81,313.87</td><td>85,995.00</td><td class="var-pos">4,681.13</td><td class="var-pos">5.44</td><td>114,660.00</td></tr>
+            <tr><td>Leased Empl W/C,Taxes &amp; Admin</td><td>13,961.68</td><td>15,666.67</td><td class="var-pos">1,704.99</td><td class="var-pos">10.88</td><td>125,481.80</td><td>141,000.03</td><td class="var-pos">15,518.23</td><td class="var-pos">11.01</td><td>188,000.00</td></tr>
+            <tr><td>Leased Employee Group Insuranc</td><td>5,888.32</td><td>5,916.67</td><td class="var-pos">28.35</td><td class="var-pos">0.48</td><td>50,532.74</td><td>53,250.03</td><td class="var-pos">2,717.29</td><td class="var-pos">5.10</td><td>71,000.00</td></tr>
+            <tr><td>Xmas Bonuses</td><td>1,785.00</td><td>1,785.00</td><td>0.00</td><td>0.00</td><td>16,065.00</td><td>16,065.00</td><td>0.00</td><td>0.00</td><td>21,420.00</td></tr>
+            <tr><td>Group Insurance</td><td>389.43</td><td>0.00</td><td class="var-neg">-389.43</td><td>0</td><td>2,767.00</td><td>0.00</td><td class="var-neg">-2,767.00</td><td>0</td><td>0.00</td></tr>
+            <tr><td>Drug Screening-Employees</td><td>0.00</td><td>41.67</td><td class="var-pos">41.67</td><td class="var-pos">100.0</td><td>0.00</td><td>375.03</td><td class="var-pos">375.03</td><td class="var-pos">100.0</td><td>500.00</td></tr>
+            <tr class="subtotal-row"><td>TOTAL PAYROLL &amp; RELATED COSTS</td><td>81,402.09</td><td>89,726.34</td><td class="var-pos">8,324.25</td><td class="var-pos">9.28</td><td>743,708.53</td><td>807,537.06</td><td class="var-pos">63,828.53</td><td class="var-pos">7.90</td><td>1,076,716.00</td></tr>
+
+            <tr class="group-row"><td colspan="10">Expenses — Administrative Expenses</td></tr>
+            <tr><td>Bad Debts</td><td>0.00</td><td>250.00</td><td class="var-pos">250.00</td><td class="var-pos">100.0</td><td>0.00</td><td>2,250.00</td><td class="var-pos">2,250.00</td><td class="var-pos">100.0</td><td>3,000.00</td></tr>
+            <tr><td>Computer Expenses</td><td>150.00</td><td>375.00</td><td class="var-pos">225.00</td><td class="var-pos">60.00</td><td>2,752.67</td><td>3,375.00</td><td class="var-pos">622.33</td><td class="var-pos">18.44</td><td>4,500.00</td></tr>
+            <tr><td>Condominium Fees</td><td>0.00</td><td>216.67</td><td class="var-pos">216.67</td><td class="var-pos">100.0</td><td>1,440.00</td><td>1,950.03</td><td class="var-pos">510.03</td><td class="var-pos">26.15</td><td>2,600.00</td></tr>
+            <tr><td>Depreciation</td><td>1,183.33</td><td>1,183.33</td><td>0.00</td><td>0.00</td><td>10,649.97</td><td>10,649.97</td><td>0.00</td><td>0.00</td><td>14,200.00</td></tr>
+            <tr><td>Interest Expense</td><td>0.00</td><td>859.17</td><td class="var-pos">859.17</td><td class="var-pos">100.0</td><td>6,872.08</td><td>7,732.53</td><td class="var-pos">860.45</td><td class="var-pos">11.13</td><td>10,310.00</td></tr>
+            <tr><td>Leased Office Equipment</td><td>1,102.07</td><td>1,079.17</td><td class="var-neg">-22.90</td><td class="var-neg">-2.12</td><td>10,539.83</td><td>9,712.53</td><td class="var-neg">-827.30</td><td class="var-neg">-8.52</td><td>12,950.00</td></tr>
+            <tr><td>Licenses &amp; Permits</td><td>0.00</td><td>125.00</td><td class="var-pos">125.00</td><td class="var-pos">100.0</td><td>1,353.25</td><td>1,125.00</td><td class="var-neg">-228.25</td><td class="var-neg">-20.29</td><td>1,500.00</td></tr>
+            <tr><td>Education- Continuing</td><td>0.00</td><td>83.33</td><td class="var-pos">83.33</td><td class="var-pos">100.0</td><td>0.00</td><td>749.97</td><td class="var-pos">749.97</td><td class="var-pos">100.0</td><td>1,000.00</td></tr>
+            <tr><td>Miscellaneous Administrative</td><td>1,639.77</td><td>750.00</td><td class="var-neg">-889.77</td><td class="var-neg">-118.6</td><td>9,143.67</td><td>6,750.00</td><td class="var-neg">-2,393.67</td><td class="var-neg">-35.46</td><td>9,000.00</td></tr>
+            <tr><td>OTP End of Year Party</td><td>0.00</td><td>600.00</td><td class="var-pos">600.00</td><td class="var-pos">100.0</td><td>0.00</td><td>5,400.00</td><td class="var-pos">5,400.00</td><td class="var-pos">100.0</td><td>7,200.00</td></tr>
+            <tr><td>Office Supplies</td><td>437.06</td><td>300.00</td><td class="var-neg">-137.06</td><td class="var-neg">-45.69</td><td>3,384.31</td><td>2,700.00</td><td class="var-neg">-684.31</td><td class="var-neg">-25.34</td><td>3,600.00</td></tr>
+            <tr><td>Printing &amp; Postage</td><td>902.27</td><td>583.33</td><td class="var-neg">-318.94</td><td class="var-neg">-54.68</td><td>7,452.67</td><td>5,249.97</td><td class="var-neg">-2,202.70</td><td class="var-neg">-41.96</td><td>7,000.00</td></tr>
+            <tr><td>Contingency - Emergency Maint</td><td>3,615.33</td><td>3,385.83</td><td class="var-neg">-229.50</td><td class="var-neg">-6.78</td><td>17,710.33</td><td>30,472.47</td><td class="var-pos">12,762.14</td><td class="var-pos">41.88</td><td>40,630.00</td></tr>
+            <tr><td>Accounting</td><td>0.00</td><td>666.67</td><td class="var-pos">666.67</td><td class="var-pos">100.0</td><td>10,748.00</td><td>6,000.03</td><td class="var-neg">-4,747.97</td><td class="var-neg">-79.13</td><td>8,000.00</td></tr>
+            <tr><td>Legal</td><td>605.05</td><td>1,250.00</td><td class="var-pos">644.95</td><td class="var-pos">51.60</td><td>15,138.91</td><td>11,250.00</td><td class="var-neg">-3,888.91</td><td class="var-neg">-34.57</td><td>15,000.00</td></tr>
+            <tr><td>Engineering &amp; Consultant Fees</td><td>2,500.00</td><td>83.33</td><td class="var-neg">-2,416.67</td><td class="var-neg">-2,900</td><td>3,875.00</td><td>749.97</td><td class="var-neg">-3,125.03</td><td class="var-neg">-416.6</td><td>1,000.00</td></tr>
+            <tr><td>Community Functions</td><td>0.00</td><td>41.67</td><td class="var-pos">41.67</td><td class="var-pos">100.0</td><td>0.00</td><td>375.03</td><td class="var-pos">375.03</td><td class="var-pos">100.0</td><td>500.00</td></tr>
+            <tr><td>Screening Fees</td><td>70.00</td><td>208.33</td><td class="var-pos">138.33</td><td class="var-pos">66.40</td><td>1,746.00</td><td>1,874.97</td><td class="var-pos">128.97</td><td class="var-pos">6.88</td><td>2,500.00</td></tr>
+            <tr><td>Income Tax - Federal</td><td>5,689.00</td><td>1,666.67</td><td class="var-neg">-4,022.33</td><td class="var-neg">-241.3</td><td>15,434.00</td><td>15,000.03</td><td class="var-neg">-433.97</td><td class="var-neg">-2.89</td><td>20,000.00</td></tr>
+            <tr><td>Uniforms</td><td>0.00</td><td>375.00</td><td class="var-pos">375.00</td><td class="var-pos">100.0</td><td>2,456.97</td><td>3,375.00</td><td class="var-pos">918.03</td><td class="var-pos">27.20</td><td>4,500.00</td></tr>
+            <tr class="subtotal-row"><td>TOTAL ADMINISTRATIVE EXPENSES</td><td>17,893.88</td><td>14,082.50</td><td class="var-neg">-3,811.38</td><td class="var-neg">-27.06</td><td>120,697.66</td><td>126,742.50</td><td class="var-pos">6,044.84</td><td class="var-pos">4.77</td><td>168,990.00</td></tr>
+
+            <tr><td>Reserves Transfer</td><td>36,535.00</td><td>36,534.58</td><td class="var-neg">-0.42</td><td>0.00</td><td>328,815.00</td><td>328,811.22</td><td class="var-neg">-3.78</td><td>0.00</td><td>438,415.00</td></tr>
+            <tr><td>Interest Reserves Transfer</td><td>0.00</td><td>7,625.00</td><td class="var-pos">7,625.00</td><td class="var-pos">100.0</td><td>42,773.76</td><td>68,625.00</td><td class="var-pos">25,851.24</td><td class="var-pos">37.67</td><td>91,500.00</td></tr>
+            <tr class="total-row"><td>TOTAL EXPENSES</td><td>251,214.07</td><td>269,002.86</td><td class="var-pos">17,788.79</td><td class="var-pos">6.61</td><td>2,355,952.97</td><td>2,421,025.74</td><td class="var-pos">65,072.77</td><td class="var-pos">2.69</td><td>3,228,034.00</td></tr>
+            <tr class="total-row"><td>NET INCOME</td><td>11,542.73</td><td>-0.03</td><td class="var-pos">11,542.76</td><td class="var-neg">-38,47</td><td>97,617.95</td><td>-0.27</td><td class="var-pos">97,618.22</td><td class="var-neg">-36,15</td><td>0.00</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer class="report-footer">
+      Generated from Google Drive file <strong>SAMPLE Co Financials Q3c Sep2026.pdf</strong> (Folder: <code>_@2026Q3</code>) • Report timestamp: 10/26/2026 01:53 PM
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const tabButtons = document.querySelectorAll('.tab-btn');
+      const sections = document.querySelectorAll('.statement-section');
+      const searchInput = document.getElementById('lineSearch');
+
+      tabButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const target = btn.dataset.tab;
+          tabButtons.forEach((b) => {
+            const active = b === btn;
+            b.classList.toggle('active', active);
+            b.setAttribute('aria-selected', String(active));
+          });
+          sections.forEach((sec) => {
+            const show = target === 'all' || sec.dataset.section === target;
+            sec.classList.toggle('hidden', !show);
+          });
+        });
+      });
+
+      searchInput.addEventListener('input', () => {
+        const q = searchInput.value.trim().toLowerCase();
+        sections.forEach((sec) => {
+          const rows = sec.querySelectorAll('tbody tr');
+          rows.forEach((row) => {
+            if (!q) {
+              row.classList.remove('hidden-row');
+              return;
+            }
+            if (row.classList.contains('group-row')) {
+              row.classList.add('hidden-row');
+              return;
+            }
+            const label = (row.cells[0]?.textContent || '').toLowerCase();
+            row.classList.toggle('hidden-row', !label.includes(q));
+          });
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
